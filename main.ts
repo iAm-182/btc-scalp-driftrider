@@ -32,7 +32,9 @@ const LEG = 100_000_000n;
 // Grid half-width in basis points around the last trade price.
 const GRID_BPS = 30;
 // Cap on grid trades (each is one extra order); flips cover the rest.
-const MAX_MICRO = 4;
+// Set to 0: the grid's small expected loss on the dev window is not worth
+// its trades — the flip safety-net alone holds the count at 24+.
+const MAX_MICRO = 0;
 // Trade-count target: the guardrail needs 20, we aim for 24.
 const TARGET_TRADES = 24;
 // Bars at the start allowed for scale-in, and bars at the end for scale-out.
